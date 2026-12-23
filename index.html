@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6fb">
+<title>S9 Moyenne</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--panel2:#f8f9fd;--text:#20283a;--muted:#69758b;--accent:#6255d9;--line:#e0e5ef;--green:#168653;--red:#d9364f;--yellow:#9b6a00;--input:#fff;--shadow:0 8px 24px #26365b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(25px,4vw,38px);margin:0;letter-spacing:-.04em}.sub{color:var(--muted);margin-top:6px}.badge{border:1px solid #dcd8ff;background:#f0eeff;padding:9px 13px;border-radius:999px;color:#5144c6;font-weight:750}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.card,.basket{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kicker{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.big{font-size:30px;font-weight:800;margin-top:4px}.small{color:var(--muted);font-size:13px}
+.baskets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.basket-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}.basket h2{font-size:17px;margin:0}.avg{font-size:22px;font-weight:850;color:var(--accent);white-space:nowrap}
+.module{padding:14px 0;border-top:1px solid var(--line)}.module:first-of-type{border-top:0}
+.module-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;font-weight:700}
+.coef{font-size:12px;color:var(--muted);font-weight:550;white-space:nowrap}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+input{width:100%;min-width:0;background:var(--input);border:1px solid #cbd3e2;border-radius:10px;padding:11px 10px;color:var(--text);font-size:16px;outline:none;appearance:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6255d91c}
+.result{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
+.grade{font-weight:850;font-size:18px;color:var(--yellow)}.passed{color:var(--green)}.failed{color:var(--red)}.error{color:var(--red);font-size:12px;margin-top:6px;min-height:17px}
+.basket-total{margin-top:10px;padding:11px 12px;border-radius:12px;background:#f1f0ff;display:flex;justify-content:space-between;align-items:center;color:#5144c6;font-weight:750}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:13px}
+button{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}button:hover{border-color:var(--accent)}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.basket-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.count-item{background:#f8f9fd;border:1px solid var(--line);padding:12px;border-radius:12px}.count-item b{display:block;font-size:20px;color:var(--accent)}.summary-title{font-size:20px;margin:26px 0 12px}.note{margin-top:18px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.baskets{grid-template-columns:1fr}.cards,.summary-grid{grid-template-columns:1fr}.basket-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:18px 12px 35px}}
+@media(max-width:390px){.inputs{gap:5px}input{padding:10px 7px;font-size:15px}.module-title{align-items:flex-start;flex-direction:column;gap:3px}}
+</style>
+
+<style id="cyber-visual-upgrade">
+:root{
+ --bg:#f2f6ff;--panel:#ffffff;--panel2:#f7faff;--text:#17243b;--muted:#64748b;
+ --accent:#5267f5;--line:#dce5f3;--green:#119b72;--red:#e34d68;--yellow:#a87912;
+ --input:#ffffff;--shadow:0 16px 42px rgba(40,75,145,.09);
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(91,125,255,.13),transparent 30%),
+  radial-gradient(ellipse at 92% 22%,rgba(39,201,190,.12),transparent 27%),
+  linear-gradient(145deg,#f7f9ff 0%,#eef4ff 52%,#f7fbff 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.35;
+ background-image:linear-gradient(rgba(79,111,190,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(79,111,190,.07) 1px,transparent 1px);
+ background-size:34px 34px;
+ mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+.wrap{max-width:1220px;padding-top:34px}
+.top{position:relative;padding:25px 26px;border:1px solid rgba(111,139,205,.22);border-radius:24px;background:rgba(255,255,255,.76);box-shadow:0 18px 50px rgba(45,77,140,.09);overflow:hidden;backdrop-filter:blur(12px);animation:riseIn .75s cubic-bezier(.2,.8,.2,1) both}
+.top:after{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);animation:shineSweep 7s ease-in-out infinite;pointer-events:none}
+h1{letter-spacing:-.055em;font-size:clamp(30px,4.4vw,44px);background:linear-gradient(100deg,#253a83,#5267f5 48%,#0da99a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:15px}
+.badge{border-color:#d7e1ff;background:linear-gradient(120deg,#edf1ff,#e8fbfa);color:#4054c8;box-shadow:0 5px 18px rgba(82,103,245,.09)}
+.note{background:rgba(255,255,255,.88);border-color:#dce6f6;box-shadow:var(--shadow);line-height:1.7}
+.baskets{gap:20px}
+.basket{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(137,158,202,.28);box-shadow:0 12px 34px rgba(43,72,133,.08);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;animation:cardEnter .7s both}
+.basket:nth-child(1){animation-delay:.08s}.basket:nth-child(2){animation-delay:.16s}.basket:nth-child(3){animation-delay:.24s}.basket:nth-child(4){animation-delay:.32s}.basket:nth-child(5){animation-delay:.4s}.basket:nth-child(6){animation-delay:.48s}
+.basket:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#5369f5,#16b6ad);opacity:.8}
+.basket:after{content:"";position:absolute;right:-55px;top:-65px;width:145px;height:145px;border-radius:50%;border:1px solid rgba(82,103,245,.11);box-shadow:0 0 0 14px rgba(82,103,245,.025),0 0 0 29px rgba(82,103,245,.02);pointer-events:none}
+.basket:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(43,72,133,.13);border-color:#bdcafa}
+.basket-head{position:relative;z-index:1;align-items:center;padding-bottom:13px;border-bottom:1px solid #e8edf6}.progress-track{height:4px;width:min(240px,55vw);border-radius:99px;background:#edf1fa;margin-top:9px;overflow:hidden}.progress-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5369f5,#16b6ad);transition:width .45s ease}
+.basket h2{font-size:18px;line-height:1.4}
+.basket-head .small{margin-top:5px}
+.avg{font-variant-numeric:tabular-nums;transition:color .25s ease,transform .25s ease}
+.module{position:relative;z-index:1;padding:17px 0;border-color:#e9eef7}
+.module-title{font-size:15px}
+.coef{background:#f1f5ff;border:1px solid #e2eaff;padding:4px 8px;border-radius:999px}
+input{border-color:#d5deed;background:linear-gradient(180deg,#fff,#fbfcff);box-shadow:inset 0 1px 2px rgba(35,60,110,.025);transition:border-color .2s,box-shadow .2s,transform .2s}
+input:focus{border-color:#6278ff;box-shadow:0 0 0 4px rgba(82,103,245,.13),0 5px 15px rgba(82,103,245,.08);transform:translateY(-1px)}
+.result{padding:9px 11px;border-radius:11px;background:#f8faff}
+.grade{font-variant-numeric:tabular-nums;transition:color .25s,transform .25s}
+.grade.pop{animation:numberPop .35s ease}
+.passed{color:#0b986e!important}.failed{color:#df3f5d!important}
+.basket-total{position:relative;z-index:1;border:1px solid #e0e7ff;background:linear-gradient(100deg,#f0f2ff,#effbfa);border-radius:14px;padding:13px 14px;transition:box-shadow .25s,background .25s}
+.basket-total.good{background:linear-gradient(100deg,#e9fbf4,#effcf8);border-color:#bcebd9}
+.basket-total.bad{background:linear-gradient(100deg,#fff0f2,#fff7f7);border-color:#f4c5ce}
+.summary-grid{gap:16px}
+.summary-grid .card{border-radius:18px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.summary-grid .card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(43,72,133,.12)}
+.summary-grid .card:after{content:"";position:absolute;right:-23px;bottom:-40px;width:105px;height:105px;border-radius:50%;background:radial-gradient(circle,rgba(82,103,245,.11),transparent 68%)}
+.big{font-variant-numeric:tabular-nums;background:linear-gradient(100deg,#263d93,#5368f4,#0da99a);-webkit-background-clip:text;background-clip:text;color:transparent}
+button{border-color:#d5def0;background:linear-gradient(120deg,#fff,#f4f7ff);transition:transform .2s,box-shadow .2s,border-color .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(82,103,245,.12)}
+.footer{padding-top:16px;border-top:1px solid #dce5f3}
+#cyber-orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.32;animation:floatOrb 18s ease-in-out infinite}
+.orb.one{width:190px;height:190px;left:-75px;top:36%;background:radial-gradient(circle at 35% 35%,#9db1ff,rgba(157,177,255,0))}
+.orb.two{width:230px;height:230px;right:-90px;top:65%;background:radial-gradient(circle at 35% 35%,#8de8dc,rgba(141,232,220,0));animation-delay:-7s}
+.orb.three{width:130px;height:130px;right:18%;top:4%;background:radial-gradient(circle at 35% 35%,#c1aaff,rgba(193,170,255,0));animation-delay:-11s}
+.scanline{position:fixed;left:0;right:0;height:2px;top:-5px;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(82,103,245,.16),rgba(13,169,154,.18),transparent);animation:scanDown 12s linear infinite}
+.credit{margin-top:30px!important;padding-top:17px!important;border-top:1px solid #dce5f3;color:#8995aa!important;letter-spacing:.13em!important;text-transform:uppercase;font-size:10px!important}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px #18b88922}50%{box-shadow:0 0 0 7px #18b88918}}
+@keyframes riseIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes shineSweep{0%,65%{left:-40%}100%{left:140%}}
+@keyframes floatOrb{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(25px,-28px,0)}}
+@keyframes scanDown{0%{top:-5px}100%{top:100vh}}
+@keyframes numberPop{0%{transform:scale(.92)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(max-width:800px){.wrap{padding:16px 12px 36px}.top{padding:21px 18px;border-radius:20px}.baskets{gap:15px}.basket{border-radius:19px;padding:16px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.big{font-size:27px}}
+@media(max-width:430px){.summary-grid{grid-template-columns:1fr 1fr}.summary-grid .card{padding:14px}.kicker{font-size:10px}.big{font-size:24px}.basket h2{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div id="cyber-orbs" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span><span class="orb three"></span></div><div class="scanline" aria-hidden="true"></div>
+<div class="wrap">
+ <div class="top"><div><h1>S9 Moyenne</h1><div class="sub">Calculateur de moyenne — SSIR · 9ème semestre</div></div></div>
+ <div class="note" style="margin:22px 0 16px">Saisis les notes de chaque matière : la moyenne de la matière et celle de son panier se calculent automatiquement.<br><b>Règle du semestre :</b> tu peux avoir un seul panier non validé (moyenne inférieure à 8/20) au maximum. Les autres paniers doivent avoir une moyenne d’au moins 8/20.</div>
+ <main class="baskets" id="baskets"></main>
+ <h2 class="summary-title">Récapitulatif du semestre</h2>
+ <section class="summary-grid">
+  <div class="card"><div class="kicker">Moyenne générale</div><div class="big" id="overall">—</div><div class="small" id="overallHint">Complète les notes pour calculer</div></div>
+  <div class="card"><div class="kicker">Matières validées</div><div class="big" id="passed">0 / 13</div><div class="small">Note finale ≥ 10/20</div></div>
+  <div class="card"><div class="kicker">Paniers validés</div><div class="big" id="basketsPassed">0 / 6</div><div class="small">Moyenne du panier ≥ 8/20</div></div>
+  <div class="card"><div class="kicker">Total coefficients</div><div class="big" id="totalCoef">18</div><div class="small">Somme des coefficients inclus</div></div>
+ </section>
+ <div class="note"><b>Calcul :</b> CC = 15 %, Projet ou TP ou DS = 25 %, Examen = 60 %. Pour <b>Sécurité des réseaux mobiles</b>, DS = 25 %. Pour <b>Détection d’intrusion et gestion des alertes (IDS/IPS)</b>, TP = 25 %.<br><b>Important :</b> saisir chaque note entre 0 et 20. Les décimales peuvent être écrites avec un point ou une virgule (ex. 12,5). Les notes sont sauvegardées automatiquement dans ce navigateur.</div>
+ <div class="footer"><span>Chaque moyenne de matière, de panier et la moyenne générale sont pondérées par les coefficients.</span><button id="reset">Réinitialiser toutes les notes</button></div>
+ <div style="text-align:center;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.04em">Créé par Thamer Bousbia</div>
+</div>
+<script>
+const baskets=[
+{code:"P1",title:"Management de la sécurité de l'information",modules:[{name:"Plan de continuité (PCA)",coef:1,ects:2},{name:"Audit selon la norme ISO 2700x",coef:1,ects:2}]},
+{code:"P2",title:"Sécurité des infrastructures et des réseaux émergents",modules:[{name:"Sécurité des réseaux mobiles",coef:2,ects:4,type:"DS"},{name:"Sécurité dans les clouds",coef:2,ects:4}]},
+{code:"P3",title:"SOC",modules:[{name:"L’art de la protection du secret",coef:1,ects:2},{name:"CyberOps",coef:1,ects:2}]},
+{code:"P4",title:"Étude des menaces et défense",modules:[{name:"Détection d’intrusion et gestion des alertes (IDS/IPS)",coef:1,ects:2,type:"TP"},{name:"Les menaces intelligentes",coef:1,ects:2}]},
+{code:"P5",title:"Gestion de projet",modules:[{name:"Management et entrepreneuriat",coef:1,ects:2},{name:"DevSecOps",coef:2,ects:3},{name:"Projet",coef:2,ects:2}]},
+{code:"P6",title:"Panier optionnel-1",modules:[{name:"Machine Learning",coef:2,ects:3},{name:"Deep Learning",coef:1,ects:2}]}
+];
+const storageKey=(b,m)=>"s9grade:"+b.code+":"+m.name;
+function getVals(b,m){try{return JSON.parse(localStorage.getItem(storageKey(b,m))||"{}")}catch{return {}}}
+function num(x){if(x===undefined||x===null||String(x).trim()==="")return null;const n=Number(String(x).replace(",", "."));return Number.isFinite(n)?n:null}
+function gradeOf(b,m){const v=getVals(b,m),cc=num(v.cc),mid=num(m.type==="DS"?v.ds:(m.type==="TP"?v.tp:v.project)),exam=num(v.exam);if(cc===null||mid===null||exam===null)return {grade:null,error:""};if([cc,mid,exam].some(n=>n<0||n>20))return {grade:null,error:"Chaque note doit être comprise entre 0 et 20."};return {grade:cc*.15+mid*.25+exam*.60,error:""}}
+function field(b,m,field,label){const v=getVals(b,m),val=v[field]??"";return `<div><label>${label} (/20)</label><input type="text" inputmode="decimal" autocomplete="off" placeholder="0–20" value="${String(val).replace(/"/g,"&quot;")}" data-b="${b.code}" data-m="${encodeURIComponent(m.name)}" data-f="${field}" aria-label="${label} ${m.name}"></div>`}
+function updateSummary(){
+ let sum=0,coefSum=0,completed=0,passed=0,total=0,allComplete=true,basketsPassed=0;
+ baskets.forEach(b=>{
+  let basketWeighted=0,basketCoef=0,basketComplete=true;
+  b.modules.forEach(m=>{
+   total++;coefSum+=m.coef;
+   const r=gradeOf(b,m);
+   if(r.grade===null){allComplete=false;basketComplete=false}
+   else{sum+=r.grade*m.coef;basketWeighted+=r.grade*m.coef;basketCoef+=m.coef;completed++;if(r.grade>=10)passed++}
+  });
+  if(basketComplete && basketCoef>0 && basketWeighted/basketCoef>=8) basketsPassed++;
+ });
+ document.getElementById("overall").textContent=allComplete?(sum/coefSum).toFixed(2)+"/20":"—";
+ document.getElementById("overallHint").textContent=allComplete?"Toutes les notes sont renseignées":`${completed} matière(s) complète(s) sur ${total}`;
+ document.getElementById("passed").textContent=`${passed} / ${total}`;
+ document.getElementById("basketsPassed").textContent=`${basketsPassed} / ${baskets.length}`;
+ document.getElementById("totalCoef").textContent=coefSum;
+}
+function updateModuleAndBasket(b,m){
+ const result=gradeOf(b,m),id=CSS.escape(b.code+"|"+m.name),el=document.querySelector(`[data-result="${id}"]`),err=document.querySelector(`[data-error="${id}"]`);
+ if(el){el.textContent=result.grade===null?"—":result.grade.toFixed(2)+"/20";el.className="grade "+(result.grade===null?"":result.grade>=10?"passed":"failed");el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+ if(err)err.textContent=result.error;
+ let weighted=0,coefs=0,complete=true;
+ b.modules.forEach(mod=>{const r=gradeOf(b,mod);if(r.grade===null)complete=false;else{weighted+=r.grade*mod.coef;coefs+=mod.coef}});
+ const avg=document.getElementById("avg-"+b.code); const headavg=document.getElementById("headavg-"+b.code);const progress=document.getElementById("progress-"+b.code);if(progress){const done=b.modules.filter(mod=>gradeOf(b,mod).grade!==null).length;progress.style.width=(done/b.modules.length*100)+"%"}
+ if(avg){avg.textContent=complete?(weighted/coefs).toFixed(2)+"/20":"—";avg.classList.toggle("passed",complete && weighted/coefs>=8);avg.classList.toggle("failed",complete && weighted/coefs<8);const strip=avg.closest(".basket-total");if(strip){strip.classList.toggle("good",complete && weighted/coefs>=8);strip.classList.toggle("bad",complete && weighted/coefs<8)}} if(headavg){headavg.textContent=complete?(weighted/coefs).toFixed(2)+"/20":"—";headavg.classList.toggle("passed",complete && weighted/coefs>=8);headavg.classList.toggle("failed",complete && weighted/coefs<8);}
+ updateSummary();
+}
+function render(){
+ const root=document.getElementById("baskets");root.innerHTML="";
+ baskets.forEach(b=>{
+  const section=document.createElement("section");section.className="basket";
+  let content=`<div class="basket-head"><div><h2>${b.code} — ${b.title}</h2><div class="small">${b.modules.length} matières</div><div class="progress-track"><span id="progress-${b.code}" style="width:0%"></span></div></div><div class="avg" id="headavg-${b.code}">—</div></div>`;
+  b.modules.forEach(m=>{
+   const mid=m.type==="DS"?"DS":(m.type==="TP"?"TP":"Projet"),rid=b.code+"|"+m.name;
+   content+=`<div class="module"><div class="module-title"><span>${m.name}</span><span class="coef">Coef. ${m.coef} · ${m.ects} ECTS</span></div><div class="inputs">${field(b,m,"cc","CC")}${field(b,m,m.type==="DS"?"ds":(m.type==="TP"?"tp":"project"),mid)}${field(b,m,"exam","Examen")}</div><div class="error" data-error="${rid.replace(/"/g,"&quot;")}"></div><div class="result"><span>Moyenne de la matière</span><span class="grade" data-result="${rid.replace(/"/g,"&quot;")}">—</span></div></div>`;
+  });
+  content+=`<div class="basket-total"><span>Moyenne du panier ${b.code} <small style="font-weight:500;color:#69758b">· seuil : 8/20</small></span><span id="avg-${b.code}">—</span></div>`;
+  section.innerHTML=content;root.appendChild(section);
+ });
+ // Set initial calculated values without rebuilding inputs
+ baskets.forEach(b=>{b.modules.forEach(m=>updateModuleAndBasket(b,m));});
+ root.querySelectorAll("input").forEach(inp=>inp.addEventListener("input",e=>{
+  const el=e.target,b=baskets.find(x=>x.code===el.dataset.b),m=b.modules.find(x=>x.name===decodeURIComponent(el.dataset.m));
+  const field=el.dataset.f,raw=el.value.trim();
+  const v=getVals(b,m);v[field]=raw;localStorage.setItem(storageKey(b,m),JSON.stringify(v));
+  updateModuleAndBasket(b,m);
+ }));
+}
+document.getElementById("reset").addEventListener("click",()=>{if(!confirm("Supprimer toutes les notes enregistrées dans ce navigateur ?"))return;baskets.forEach(b=>b.modules.forEach(m=>localStorage.removeItem(storageKey(b,m))));render()});
+render();
+</script>
+</body></html>
